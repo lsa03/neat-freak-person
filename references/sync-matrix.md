@@ -2,6 +2,30 @@
 
 遇到不确定"这次改动要同步哪些文件"时查这张表。**两个方向都要查**：补漏（加到哪些文件）+ 防膨胀（应该从哪些文件删）。
 
+## 初始化场景：代码事实 → 首次应写入哪些文档板块
+
+初始化时，从代码中识别到的事实应写入对应的文档板块。**注意：初始化时先审查出报告，等用户确认后再写入。**
+
+| 代码中识别到的事实 | CLAUDE.md / AGENTS.md 对应板块 | README.md 对应板块 | docs/ 对应文档 |
+|---|---|---|---|
+| 项目定位（从 README/package.json 推断） | 1. 项目简介与核心目标 | 2. 简介/概述 | `architecture.md` 项目背景 |
+| 语言、框架、数据库、部署方式 | 2. 技术栈与关键依赖 | — | `getting-started.md` 环境要求 |
+| 顶层目录职责 | 3. 项目结构与架构说明 | — | `architecture.md` 目录结构 |
+| install/dev/test/build/deploy 命令 | 4. 开发环境搭建 & 常用命令 | 5. 快速开始 | `getting-started.md` 命令速查 |
+| lint/format 配置 | 5. 代码风格与规范 | — | `contributing.md` 代码规范 |
+| 测试框架和运行方式 | 6. 测试要求 | — | `getting-started.md` 测试 |
+| 分支策略、CI 配置 | 7. Git 工作流与提交规范 | 8. 开发/贡献指南 | `contributing.md` |
+| 架构约束、禁止事项 | 8. 关键设计原则与约束 | — | `architecture.md` 设计决策 |
+| AI 行为红线 | 9. AI 代理行为守则 | — | — |
+| 已知 bug、踩坑点 | 10. 常见陷阱 & 已知问题 | — | `faq-troubleshooting.md` |
+| API 端点 | — | 6. 使用文档 / API 参考 | `api-reference.md` |
+| 环境变量 | 4. 开发环境搭建 & 常用命令（环境变量表） | 7. 配置 | `getting-started.md` 配置说明 |
+| 数据模型 | 3. 项目结构与架构说明（数据层） | — | `architecture.md` Data Model |
+| 开源协议 | — | 9. 许可证 | — |
+| 重大架构决策 | 8. 关键设计原则与约束 | — | `decisions/` ADR |
+
+**初始化时的写入顺序**：docs/ → CLAUDE.md/AGENTS.md → README.md。先动外部优先级最高的。
+
 ## 反向：哪些信息该从 CLAUDE.md / 记忆里删除
 
 CLAUDE.md / AGENTS.md 不是变更日志。下面这些反模式发现了就删 / 迁：
