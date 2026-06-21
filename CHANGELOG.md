@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- SKILL.md 第四步自检清单后新增「自检边界」原则：自检清单是封闭的，禁止自创检查项后自行修改文档（防止幻觉性自检越权）。触发场景：GLM-5V-Turbo 在自检阶段虚构"评分表总分 100→105"问题并直接修改文档，未报告用户。修复方式：明确自检范围封闭、清单外真实问题按「代码 bug」流程标注 ⚠️ 列入未处理、禁止"自检发现并修复"式越权
+
 ## [0.4.0] - 2026-06-21
 
 ### Added
